@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Claude Code
+Comment=Claude Code in a full-screen terminal (unofficial launcher)
+Exec=claude-code-launcher
+Icon=com.citelao.ClaudeLauncher
+Terminal=false
+Categories=Development;

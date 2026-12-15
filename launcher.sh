@@ -10,10 +10,10 @@ for v in SteamAppId SteamGameId SteamOverlayGameId; do
 done
 exec flatpak-spawn --host --watch-bus "$@" --env=QT_QPA_PLATFORM=xcb bash -c '
 if command -v konsole >/dev/null; then
-  exec konsole --separate --hide-menubar --hide-tabbar --fullscreen \
+  exec konsole --separate --qwindowicon "$2" --hide-menubar --hide-tabbar --fullscreen \
     -p TerminalMargin=12 -p TerminalCenter=true \
     -p "Font=Monospace,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" \
     -e bash -lc "$1"
 else
   exec xterm -fa Monospace -fs 14 -e bash -lc "$1"
-fi' claude-code-launcher "$SESSION"
+fi' claude-code-launcher "$SESSION" "${FLATPAK_ID:-com.citelao.ClaudeLauncher}"
